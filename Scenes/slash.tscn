@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvuv3ajc5l8ws"]
+
+[ext_resource type="Script" uid="uid://reks5w5hr4gk" path="res://Scenes/slash.gd" id="1_b1hai"]
+[ext_resource type="Texture2D" uid="uid://cisoqmn5yvdfu" path="res://Assets/ATTACK FREE/vSlash1.png" id="1_jvrl8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1hai"]
+atlas = ExtResource("1_jvrl8")
+region = Rect2(0, 0, 64, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nu70"]
+atlas = ExtResource("1_jvrl8")
+region = Rect2(64, 0, 64, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14rc4"]
+atlas = ExtResource("1_jvrl8")
+region = Rect2(128, 0, 64, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ivaw1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1hai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nu70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14rc4")
+}],
+"loop": false,
+"name": &"slash",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mr0r"]
+size = Vector2(255, 239)
+
+[node name="Slash" type="Area2D"]
+visible = false
+script = ExtResource("1_b1hai")
+
+[node name="slashanimation" type="AnimatedSprite2D" parent="."]
+position = Vector2(140, 1.9073486e-06)
+scale = Vector2(5.502849, 5.5260677)
+sprite_frames = SubResource("SpriteFrames_ivaw1")
+animation = &"slash"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(139.5, 0)
+shape = SubResource("RectangleShape2D_3mr0r")
+debug_color = Color(0.3791072, 0.00013216704, 0.3949214, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

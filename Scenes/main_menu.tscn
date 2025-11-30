@@ -1,0 +1,302 @@
+[gd_scene load_steps=12 format=3 uid="uid://dmroy3ptftbmw"]
+
+[ext_resource type="Texture2D" uid="uid://470ypq1yw2vi" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-bg.png" id="1_n45e2"]
+[ext_resource type="Script" uid="uid://cbanukx2buk7h" path="res://Scenes/main_menu.gd" id="1_opfnp"]
+[ext_resource type="Texture2D" uid="uid://bu8si631tg235" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-montain-far.png" id="2_opfnp"]
+[ext_resource type="Texture2D" uid="uid://dt7rly60ockmo" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-mountains.png" id="3_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://qbehouchwpdb" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-trees.png" id="4_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://bdysmuit6lspf" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-foreground-trees.png" id="5_trj04"]
+[ext_resource type="Theme" uid="uid://babnv1j86qvfq" path="res://Themes/main_menu_button.tres" id="7_cp0ys"]
+
+[sub_resource type="Theme" id="Theme_yhxw7"]
+
+[sub_resource type="Theme" id="Theme_trj04"]
+
+[sub_resource type="Theme" id="Theme_vr1f0"]
+
+[sub_resource type="Theme" id="Theme_t1dhk"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_opfnp")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = -45.0
+offset_right = 1953.0
+offset_bottom = 1114.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_offset = Vector2(1, 1)
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="ParallaxMountainBg" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(959.99994, 540)
+scale = Vector2(7.0588236, 6.7500014)
+texture = ExtResource("1_n45e2")
+
+[node name="ParallaxMountainMontainFar" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(960, 540)
+scale = Vector2(7.0588236, 6.7499995)
+texture = ExtResource("2_opfnp")
+
+[node name="ParallaxMountainMountains" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(960, 540)
+scale = Vector2(3.5294118, 6.7499995)
+texture = ExtResource("3_cp0ys")
+
+[node name="ParallaxMountainTrees" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(960, 540)
+scale = Vector2(3.5294118, 6.75)
+texture = ExtResource("4_yhxw7")
+
+[node name="ParallaxMountainForegroundTrees" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(960, 540)
+scale = Vector2(3.5294118, 6.7499995)
+texture = ExtResource("5_trj04")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MainMenuC" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="Label" parent="CanvasLayer/MainMenuC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -526.5
+offset_top = -381.0
+offset_right = 526.5
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 186
+text = "RPG GameJam"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.5
+offset_top = 66.0
+offset_right = 212.5
+offset_bottom = 416.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_cp0ys")
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="start" type="Button" parent="CanvasLayer/MainMenuC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_yhxw7")
+text = "START"
+
+[node name="setting" type="Button" parent="CanvasLayer/MainMenuC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_trj04")
+text = "SETTINGS"
+
+[node name="extra" type="Button" parent="CanvasLayer/MainMenuC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_vr1f0")
+text = "EXTRAS"
+
+[node name="quit" type="Button" parent="CanvasLayer/MainMenuC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_t1dhk")
+text = "QUIT"
+
+[node name="Credits" type="Label" parent="CanvasLayer/MainMenuC"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -60.0
+offset_right = 242.0
+offset_bottom = -32.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 20
+text = "By NorthAbyss"
+horizontal_alignment = 1
+
+[node name="ExtraC" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/ExtraC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -993.0
+offset_top = -579.5
+offset_right = 993.0
+offset_bottom = 579.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="Creditstitle" type="Label" parent="CanvasLayer/ExtraC"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -369.75
+offset_top = 57.0
+offset_right = 369.75
+offset_bottom = 167.0
+grow_horizontal = 2
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 80
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name1" type="Label" parent="CanvasLayer/ExtraC/Creditstitle"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -212.5
+offset_top = 31.0
+offset_right = 212.5
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 60
+text = "NorthAbyss (ME)"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ExtraC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.5
+offset_top = -60.0
+offset_right = 212.5
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_cp0ys")
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Name2" type="Label" parent="CanvasLayer/ExtraC/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 60
+text = "Asserts Credits"
+horizontal_alignment = 1
+
+[node name="Name4" type="Label" parent="CanvasLayer/ExtraC/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 60
+text = "Eder Muniz (Forest Background)"
+horizontal_alignment = 1
+
+[node name="Name3" type="Label" parent="CanvasLayer/ExtraC/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 60
+text = "Maaot (Mossy Cavern Asserts)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackE" type="Button" parent="CanvasLayer/ExtraC"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -35.12903
+offset_top = -124.0
+offset_right = 35.12903
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
+theme = SubResource("Theme_vr1f0")
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+
+[connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/extra" to="." method="_on_extra_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/quit" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="CanvasLayer/ExtraC/BackE" to="." method="_on_extra_pressed"]
+[connection signal="pressed" from="CanvasLayer/ExtraC/BackE" to="." method="_on_back_e_pressed"]

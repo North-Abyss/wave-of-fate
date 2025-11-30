@@ -1,0 +1,34 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://babnv1j86qvfq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f3ywx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3ywx"]
+bg_color = Color(0, 0, 0, 0.47058824)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_color = Color(1, 1, 1, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sa3yh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sa3yh"]
+bg_color = Color(0, 0, 0, 0.47058824)
+draw_center = false
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 24
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 16
+Button/font_sizes/font_size = 44
+Button/fonts/font = null
+Button/styles/focus = SubResource("StyleBoxEmpty_f3ywx")
+Button/styles/hover = SubResource("StyleBoxFlat_f3ywx")
+Button/styles/normal = SubResource("StyleBoxEmpty_sa3yh")
+Button/styles/pressed = SubResource("StyleBoxFlat_sa3yh")

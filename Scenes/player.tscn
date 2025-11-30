@@ -1,0 +1,403 @@
+[gd_scene load_steps=72 format=3 uid="uid://hd1qijhxq12o"]
+
+[ext_resource type="Script" uid="uid://wpfqi1piyr2r" path="res://Scenes/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://bkleyr3hhdudi" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00000.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://ckloj7pudlvve" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00000.png" id="2_nuaet"]
+[ext_resource type="Texture2D" uid="uid://c73svpgowo2sh" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00001.png" id="3_bqbau"]
+[ext_resource type="Texture2D" uid="uid://dloapvsvtgo5" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00002.png" id="4_f5f5t"]
+[ext_resource type="Texture2D" uid="uid://dvo2nfeky88f6" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00003.png" id="5_qvbpb"]
+[ext_resource type="Texture2D" uid="uid://0hscpqxfeuhk" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00004.png" id="6_sscpr"]
+[ext_resource type="Texture2D" uid="uid://08rjsgbb7fr1" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00005.png" id="7_by7i4"]
+[ext_resource type="Texture2D" uid="uid://qcibng4bghva" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00006.png" id="8_3uvy8"]
+[ext_resource type="Texture2D" uid="uid://dklp1i23dnbia" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00007.png" id="9_ss172"]
+[ext_resource type="Texture2D" uid="uid://dovtmarvc0nw5" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00008.png" id="10_jmelf"]
+[ext_resource type="Texture2D" uid="uid://djvi4d8aigfua" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00009.png" id="11_bjdqd"]
+[ext_resource type="Texture2D" uid="uid://8yy30ypup4t6" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00010.png" id="12_feq18"]
+[ext_resource type="Texture2D" uid="uid://sn2m210uk1sc" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00011.png" id="13_wcnj3"]
+[ext_resource type="Texture2D" uid="uid://da32evsyq7ufr" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00012.png" id="14_jsob3"]
+[ext_resource type="Texture2D" uid="uid://eghgqo2vbx7s" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00013.png" id="15_pg0gw"]
+[ext_resource type="Texture2D" uid="uid://d4a0gmo7sucg" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00014.png" id="16_qavoy"]
+[ext_resource type="Texture2D" uid="uid://cu43kgom1fe7x" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/DashEffect/BlueWizardDash_00015.png" id="17_w4w4b"]
+[ext_resource type="Texture2D" uid="uid://d24ftf6kprvem" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00001.png" id="19_h5cax"]
+[ext_resource type="Texture2D" uid="uid://cneuvqfo47k84" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00002.png" id="20_dj0x0"]
+[ext_resource type="Texture2D" uid="uid://cyiu48voea5y2" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00003.png" id="21_f1uaf"]
+[ext_resource type="Texture2D" uid="uid://cp16osceyn5sx" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00004.png" id="22_6hq81"]
+[ext_resource type="Texture2D" uid="uid://ch7p7a2vdhx7a" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00005.png" id="23_5cld6"]
+[ext_resource type="Texture2D" uid="uid://cnd8xia8coovn" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00006.png" id="24_o736f"]
+[ext_resource type="Texture2D" uid="uid://b6skkwx15udr5" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00007.png" id="25_ketbw"]
+[ext_resource type="Texture2D" uid="uid://dt0gtgmiv6m2n" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00008.png" id="26_4grkl"]
+[ext_resource type="Texture2D" uid="uid://bb3s2av6ufc8t" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00009.png" id="27_6yrdb"]
+[ext_resource type="Texture2D" uid="uid://c5nubwofach3j" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00010.png" id="28_ue0p1"]
+[ext_resource type="Texture2D" uid="uid://c0rufp3lew4q6" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00011.png" id="29_isbcs"]
+[ext_resource type="Texture2D" uid="uid://bkyupm0q2tnkb" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00012.png" id="30_142e3"]
+[ext_resource type="Texture2D" uid="uid://cliwpgcfcjkvw" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00013.png" id="31_ts2c8"]
+[ext_resource type="Texture2D" uid="uid://x20qopolq41o" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00014.png" id="32_hcgbs"]
+[ext_resource type="Texture2D" uid="uid://bjuvakg3vic5j" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00015.png" id="33_mpfyg"]
+[ext_resource type="Texture2D" uid="uid://c3fgoyaf62yvr" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00016.png" id="34_un823"]
+[ext_resource type="Texture2D" uid="uid://urh5ya2lpbca" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00017.png" id="35_aclic"]
+[ext_resource type="Texture2D" uid="uid://bs2yu56aoqi2a" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00018.png" id="36_0y64g"]
+[ext_resource type="Texture2D" uid="uid://cuituknrhsrvl" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00019.png" id="37_ramv3"]
+[ext_resource type="Texture2D" uid="uid://8larx83j33nm" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00000.png" id="38_hseb1"]
+[ext_resource type="Texture2D" uid="uid://cxoiehnguhw87" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00001.png" id="39_vinow"]
+[ext_resource type="Texture2D" uid="uid://1yh6itds8jmt" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00002.png" id="40_awsf5"]
+[ext_resource type="Texture2D" uid="uid://ccdal0mx0kpnf" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00003.png" id="41_v84ne"]
+[ext_resource type="Texture2D" uid="uid://crb8pij1snevy" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00004.png" id="42_4pcjl"]
+[ext_resource type="Texture2D" uid="uid://1ottb1735ash" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00005.png" id="43_3ath1"]
+[ext_resource type="Texture2D" uid="uid://ba3sc8w8ynd4q" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00006.png" id="44_pgf6i"]
+[ext_resource type="Texture2D" uid="uid://cqoxhegwrai74" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardJump/CharaWizardJump_00007.png" id="45_bvt37"]
+[ext_resource type="Texture2D" uid="uid://d0ut37q1k0e52" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00000.png" id="46_kt3hj"]
+[ext_resource type="Texture2D" uid="uid://b3kopqv85vcas" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00001.png" id="47_2jrev"]
+[ext_resource type="Texture2D" uid="uid://dssvm0g3vjc0f" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00002.png" id="48_5j7nw"]
+[ext_resource type="Texture2D" uid="uid://dwscn8sohk50g" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00003.png" id="49_mrkcr"]
+[ext_resource type="Texture2D" uid="uid://bppbo6y55lad" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00004.png" id="50_78kn1"]
+[ext_resource type="Texture2D" uid="uid://15rj3jj06xj4" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00005.png" id="51_nwtn4"]
+[ext_resource type="Texture2D" uid="uid://t35q4qgs0u4p" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00006.png" id="52_hl8o5"]
+[ext_resource type="Texture2D" uid="uid://d34qi4ak0g35u" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00007.png" id="53_v8gx6"]
+[ext_resource type="Texture2D" uid="uid://b8vvhq4lhuvs3" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00008.png" id="54_vlr8u"]
+[ext_resource type="Texture2D" uid="uid://dokcu2wtj7psn" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00009.png" id="55_fip0x"]
+[ext_resource type="Texture2D" uid="uid://bip2vfqs4hvg4" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00010.png" id="56_4tc2f"]
+[ext_resource type="Texture2D" uid="uid://bqgsqw3qttjlt" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00011.png" id="57_u5w1p"]
+[ext_resource type="Texture2D" uid="uid://d3s0l5fn1fys0" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00012.png" id="58_fnpki"]
+[ext_resource type="Texture2D" uid="uid://b44a2igrbwl1y" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00013.png" id="59_14ki3"]
+[ext_resource type="Texture2D" uid="uid://c0if887k11kqx" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00014.png" id="60_uvwc7"]
+[ext_resource type="Texture2D" uid="uid://yykq36bshcte" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00015.png" id="61_t1r1w"]
+[ext_resource type="Texture2D" uid="uid://uetq7qu4wl0o" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00016.png" id="62_s3u64"]
+[ext_resource type="Texture2D" uid="uid://c0wy03jkyfqnr" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00017.png" id="63_0cppb"]
+[ext_resource type="Texture2D" uid="uid://c6lox10gi0w17" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00018.png" id="64_s2qaf"]
+[ext_resource type="Texture2D" uid="uid://cum8uw1i5y75t" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00019.png" id="65_jr4hp"]
+[ext_resource type="PackedScene" uid="uid://cvuv3ajc5l8ws" path="res://Scenes/slash.tscn" id="66_bqbau"]
+[ext_resource type="Theme" uid="uid://babnv1j86qvfq" path="res://Themes/main_menu_button.tres" id="67_by7i4"]
+[ext_resource type="Texture2D" uid="uid://biyg8ws25xxof" path="res://Assets/Icons/logout_42dp_FFFFFF_FILL0_wght600_GRAD0_opsz40.svg" id="68_3uvy8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8h4oy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nuaet")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bqbau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f5f5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qvbpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sscpr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_by7i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3uvy8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ss172")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jmelf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bjdqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_feq18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wcnj3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jsob3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pg0gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qavoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_w4w4b")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("45_bvt37")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_v0iea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_h5cax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_dj0x0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_f1uaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_6hq81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_5cld6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_o736f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ketbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_4grkl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_6yrdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ue0p1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_isbcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_142e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_ts2c8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_hcgbs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_mpfyg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_un823")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_aclic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_0y64g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_ramv3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_hseb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_vinow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_awsf5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_v84ne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_4pcjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_3ath1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_pgf6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_bvt37")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_kt3hj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_2jrev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_5j7nw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_mrkcr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_78kn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_nwtn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_hl8o5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_v8gx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_vlr8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_fip0x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_4tc2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_u5w1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_fnpki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_14ki3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_uvwc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_t1r1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_s3u64")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_0cppb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_s2qaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_jr4hp")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 20.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v0iea"]
+radius = 34.0
+height = 126.0
+
+[sub_resource type="Theme" id="Theme_sscpr"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_cvnsp")
+move_speed = 500.0
+acceleration = 24.0
+air_acceleration = 12.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -104.000015)
+scale = Vector2(0.68749994, 0.68750006)
+sprite_frames = SubResource("SpriteFrames_8h4oy")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("CapsuleShape2D_v0iea")
+debug_color = Color(0.32462904, 0.603411, 1, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -80)
+limit_enabled = false
+position_smoothing_enabled = true
+
+[node name="pivot" type="Marker2D" parent="."]
+position = Vector2(0, -80)
+
+[node name="Slash" parent="pivot" instance=ExtResource("66_bqbau")]
+
+[node name="PauseMenu" type="Control" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1329.25
+offset_top = -766.75
+offset_right = 1329.25
+offset_bottom = 766.75
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3137255)
+
+[node name="Label" type="Label" parent="PauseMenu/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -526.5
+offset_top = -381.0
+offset_right = 526.5
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("67_by7i4")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 186
+text = "QUIT ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="quit" type="Button" parent="PauseMenu"]
+z_index = 2
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.75
+offset_top = -54.0
+offset_right = 82.75
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_sscpr")
+toggle_mode = true
+icon = ExtResource("68_3uvy8")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="PauseMenu/quit" to="." method="_on_quit_pressed"]
