@@ -1,17 +1,16 @@
 extends Area2D
 
 @export var life_time = 0.2
-@export var pogo_force := -600.0 # Force applied to player on pogo
+@export var pogo_force := -600.0 
 
 var direction := Vector2.RIGHT
 var facing_right := true
-var player_ref: CharacterBody2D = null # Reference to the player
+var player_ref: CharacterBody2D = null 
 
 @onready var slashani = $slashanimation
 @onready var collision = $CollisionShape2D
 @onready var slashroot = $"."
 
-# Updated to accept 'player' argument from player.gd
 func initialize(dir: Vector2, facing: bool, player: CharacterBody2D):
 	slashroot.visible = true
 	direction = dir
@@ -49,10 +48,12 @@ func _on_body_entered(body: Node2D) -> void:
 		body.takedamage(20, direction)
 	
 	# 2. Pogo Logic
-	# If we hit an enemy (or something damageable) AND we are slashing DOWN
+	# If we hit an enemy AND we are slashing DOWN
 	if (body.is_in_group("enemies") or body.has_method("takedamage")) and direction == Vector2.DOWN:
+		
+		# --- NEW CHECK: Block Pogo if boss is immune ---
+		if "is_pogo_immune" in body and body.is_pogo_immune:
+			return # Do damage, but DO NOT bounce
+			
 		if player_ref and player_ref.has_method("pogo_jump"):
 			player_ref.pogo_jump(pogo_force)
-			
-			
-	

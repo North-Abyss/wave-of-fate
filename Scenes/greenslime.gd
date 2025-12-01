@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var move_speed := 100.0
 @export var contact_damage := 15
 @export var knockback_force_on_player := Vector2(500, -300)
+@export var points_reward := 10 # Points given on death
 
 # ==========================
 # KNOCKBACK VARIABLES
@@ -31,7 +32,7 @@ var stun_timer := 0.0
 # ==========================
 # HEALTH VARIABLES
 # ==========================
-@export var max_health := 100
+var max_health := 100
 var current_health := 100
 
 # movement direction
@@ -41,14 +42,15 @@ var player_ref: Node2D = null
 
 func _ready():
 	add_to_group("enemies")
-	if checker:
-		if not checker.body_entered.is_connected(_on_checker_body_entered):
-			checker.body_entered.connect(_on_checker_body_entered)
-		if not checker.body_exited.is_connected(_on_checker_body_exited):
-			checker.body_exited.connect(_on_checker_body_exited)
+	# Connect signals for player detection if the node exists
+	if has_node("playerchecker"):
+		var c = $playerchecker
+		if not c.body_entered.is_connected(_on_checker_body_entered):
+			c.body_entered.connect(_on_checker_body_entered)
+		if not c.body_exited.is_connected(_on_checker_body_exited):
+			c.body_exited.connect(_on_checker_body_exited)
 
 func _physics_process(delta: float) -> void:
-
 	# ===================
 	# HANDLE STUN
 	# ===================
@@ -65,15 +67,16 @@ func _physics_process(delta: float) -> void:
 	# ===================
 	# AI MOVEMENT
 	# ===================
-	
 	if player_ref:
+		# --- CHASE STATE ---
 		var direction_to_player = sign(player_ref.global_position.x - global_position.x)
 		if direction_to_player != 0:
 			movdir = direction_to_player
 	else:
+		# --- PATROL STATE ---
 		if is_on_wall():
 			movdir *= -1
-		elif not is_on_floor() and is_on_wall(): 
+		elif not is_on_floor() or is_on_wall(): 
 			movdir *= -1
 
 	velocity.x = movdir * move_speed
@@ -94,7 +97,6 @@ func _on_checker_body_exited(body: Node2D) -> void:
 	if body == player_ref:
 		player_ref = null
 
-# Check for collision with player to deal damage
 func _check_player_collision():
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
@@ -104,10 +106,8 @@ func _check_player_collision():
 			var damage_dealt = false
 			
 			if collider.has_method("take_damage"):
-				# Returns TRUE if damage taken, FALSE if immune
 				damage_dealt = collider.take_damage(contact_damage)
 			
-			# Only knockback if damage was actually dealt
 			if damage_dealt and collider.has_method("apply_knockback"):
 				var direction_to_player = (collider.global_position - global_position).normalized()
 				var force_x = 1.0 if direction_to_player.x > 0 else -1.0
@@ -130,6 +130,9 @@ func _apply_gravity_and_fall_speed(delta):
 		velocity.y += dynamic_gravity * delta
 		velocity.y = clamp(velocity.y, -2000.0, max_fall_speed)
 
+# =========================================
+# TAKE DAMAGE & DIE
+# =========================================
 func takedamage(hit_amount: int, hit_direction: Vector2 = Vector2.ZERO):
 	current_health -= hit_amount
 	if hit_direction == Vector2.ZERO:
@@ -139,7 +142,6 @@ func takedamage(hit_amount: int, hit_direction: Vector2 = Vector2.ZERO):
 	stun_timer = stun_time_max
 
 	if current_health <= 0:
+		# Add Score to Player
+		get_tree().call_group("player", "add_score", points_reward)
 		queue_free()
-		
-		
-		

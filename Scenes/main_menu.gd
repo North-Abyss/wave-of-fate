@@ -22,3 +22,14 @@ func _on_extra_pressed() -> void:
 func _on_back_e_pressed() -> void:
 	$CanvasLayer/ExtraC.visible = false
 	$CanvasLayer/MainMenuC.visible = true
+
+
+func _on_setting_pressed() -> void:
+	$CanvasLayer/MainMenuC.visible = false
+	$CanvasLayer/SettingC.visible = true
+	
+
+func _on_back_s_pressed() -> void:
+	$CanvasLayer/MainMenuC.visible = true
+	$CanvasLayer/SettingC.visible = false
+	

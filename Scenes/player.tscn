@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=3 uid="uid://hd1qijhxq12o"]
+[gd_scene load_steps=81 format=3 uid="uid://hd1qijhxq12o"]
 
 [ext_resource type="Script" uid="uid://wpfqi1piyr2r" path="res://Scenes/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://bkleyr3hhdudi" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardIdle/Chara - BlueIdle00000.png" id="1_v0iea"]
@@ -66,8 +66,14 @@
 [ext_resource type="Texture2D" uid="uid://c6lox10gi0w17" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00018.png" id="64_s2qaf"]
 [ext_resource type="Texture2D" uid="uid://cum8uw1i5y75t" path="res://Assets/BlueWizard Animations/BlueWizard/2BlueWizardWalk/Chara_BlueWalk00019.png" id="65_jr4hp"]
 [ext_resource type="PackedScene" uid="uid://cvuv3ajc5l8ws" path="res://Scenes/slash.tscn" id="66_bqbau"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="66_sscpr"]
+[ext_resource type="Texture2D" uid="uid://cgdb2w6vo3f42" path="res://Assets/lineLight09.png" id="67_3uvy8"]
 [ext_resource type="Theme" uid="uid://babnv1j86qvfq" path="res://Themes/main_menu_button.tres" id="67_by7i4"]
-[ext_resource type="Texture2D" uid="uid://biyg8ws25xxof" path="res://Assets/Icons/logout_42dp_FFFFFF_FILL0_wght600_GRAD0_opsz40.svg" id="68_3uvy8"]
+[ext_resource type="Texture2D" uid="uid://c4g6cnwic1msj" path="res://Assets/Icons/flatDark44.png" id="68_jmelf"]
+[ext_resource type="Texture2D" uid="uid://c81gwglx8pih7" path="res://Assets/transparentDark49.png" id="68_ss172"]
+[ext_resource type="Texture2D" uid="uid://bmogs3e3dwfb2" path="res://Assets/Icons/flatDark32.png" id="72_ss172"]
+[ext_resource type="Texture2D" uid="uid://dmgclexve58iy" path="res://Assets/Icons/flatDark46.png" id="73_bjdqd"]
+[ext_resource type="Texture2D" uid="uid://vopsdhctkndy" path="res://Assets/Icons/flatDark25.png" id="74_feq18"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8h4oy"]
 animations = [{
@@ -298,6 +304,33 @@ height = 126.0
 
 [sub_resource type="Theme" id="Theme_sscpr"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjdqd"]
+bg_color = Color(0, 0, 0, 0.4862745)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feq18"]
+bg_color = Color(0, 0.72855246, 9.067833e-05, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bjdqd"]
+
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_cvnsp")
 move_speed = 500.0
@@ -321,27 +354,45 @@ position = Vector2(0, -80)
 limit_enabled = false
 position_smoothing_enabled = true
 
+[node name="BlackBG" type="ColorRect" parent="Camera2D"]
+z_index = -100
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1536.0
+offset_top = -860.0
+offset_right = 1536.0
+offset_bottom = 860.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="pivot" type="Marker2D" parent="."]
 position = Vector2(0, -80)
 
 [node name="Slash" parent="pivot" instance=ExtResource("66_bqbau")]
 
-[node name="PauseMenu" type="Control" parent="."]
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" type="Control" parent="Screen"]
 unique_name_in_owner = true
 process_mode = 3
 visible = false
 z_index = 1
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -80.0
-offset_bottom = -80.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 
-[node name="ColorRect" type="ColorRect" parent="PauseMenu"]
+[node name="ColorRect" type="ColorRect" parent="Screen/PauseMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -356,7 +407,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.3137255)
 
-[node name="Label" type="Label" parent="PauseMenu/ColorRect"]
+[node name="Label" type="Label" parent="Screen/PauseMenu/ColorRect"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -378,7 +429,7 @@ text = "QUIT ?"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="quit" type="Button" parent="PauseMenu"]
+[node name="quit" type="Button" parent="Screen/PauseMenu"]
 z_index = 2
 texture_filter = 1
 layout_mode = 1
@@ -396,8 +447,88 @@ grow_vertical = 2
 size_flags_vertical = 4
 theme = SubResource("Theme_sscpr")
 toggle_mode = true
-icon = ExtResource("68_3uvy8")
+icon = ExtResource("68_jmelf")
 icon_alignment = 1
 expand_icon = true
 
-[connection signal="pressed" from="PauseMenu/quit" to="." method="_on_quit_pressed"]
+[node name="HealthBar" type="ProgressBar" parent="Screen"]
+unique_name_in_owner = true
+offset_left = 128.0
+offset_top = 40.0
+offset_right = 640.0
+offset_bottom = 88.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bjdqd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_feq18")
+value = 80.0
+rounded = true
+show_percentage = false
+
+[node name="Score" type="Label" parent="Screen"]
+offset_left = 128.0
+offset_top = 104.0
+offset_right = 512.0
+offset_bottom = 200.0
+theme = ExtResource("67_by7i4")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 60
+text = " Score : 0"
+vertical_alignment = 1
+
+[node name="touchscreen" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Virtual Joystick" parent="touchscreen" instance=ExtResource("66_sscpr")]
+offset_left = 192.0
+offset_top = -440.0
+offset_right = 512.0
+offset_bottom = -121.0
+mouse_filter = 1
+joystick_mode = 1
+action_left = "move_left"
+action_right = "move_right"
+action_up = "up"
+action_down = "down"
+
+[node name="Base" parent="touchscreen/Virtual Joystick" index="0"]
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("67_3uvy8")
+stretch_mode = 6
+
+[node name="Tip" parent="touchscreen/Virtual Joystick/Base" index="0"]
+texture = ExtResource("68_ss172")
+stretch_mode = 6
+
+[node name="menu" type="Button" parent="touchscreen"]
+texture_filter = 1
+offset_left = 128.0
+offset_top = 256.0
+offset_right = 256.0
+offset_bottom = 384.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bjdqd")
+icon = ExtResource("72_ss172")
+icon_alignment = 1
+expand_icon = true
+
+[node name="attackbutton" type="TouchScreenButton" parent="touchscreen"]
+texture_filter = 1
+position = Vector2(1280, 703.99994)
+scale = Vector2(3.2000008, 3.1000001)
+texture_normal = ExtResource("73_bjdqd")
+action = "attack"
+visibility_mode = 1
+
+[node name="jumpbutton" type="TouchScreenButton" parent="touchscreen"]
+texture_filter = 1
+position = Vector2(1536, 448.00003)
+scale = Vector2(3.2000008, 3.1999996)
+texture_normal = ExtResource("74_feq18")
+action = "jump"
+visibility_mode = 1
+
+[connection signal="pressed" from="Screen/PauseMenu/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="touchscreen/menu" to="." method="_on_menu_pressed"]
+
+[editable path="touchscreen/Virtual Joystick"]

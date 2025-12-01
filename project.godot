@@ -13,6 +13,7 @@ config_version=5
 config/name="Wave of Fate"
 run/main_scene="uid://dmroy3ptftbmw"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
 
 [display]
@@ -22,6 +23,7 @@ window/size/viewport_height=1080
 window/size/mode=3
 window/size/resizable=false
 window/size/borderless=true
+window/stretch/mode="canvas_items"
 
 [editor]
 

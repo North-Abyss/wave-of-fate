@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal score_changed
+
 # ==========================
 # MOVEMENT VARIABLES
 # ==========================
@@ -39,7 +41,7 @@ var max_health := 100
 var current_health := 100
 @export var immunity_duration := 1.0
 var immunity_timer := 0.0
-var is_dying := false # Flag to prevent multiple death triggers
+var is_dying := false 
 
 # ==========================
 # CAMERA SHAKE VARIABLES
@@ -52,6 +54,9 @@ var shake_strength := 0.0
 # INTERNAL VARIABLES
 # ==========================
 @onready var animespirte = $AnimatedSprite2D
+# Make sure you created a CanvasLayer named "Screen" and a Label named "Score" in your scene!
+@onready var score_label = $Screen/Score 
+var score: int = 0
 
 var coyote_time := 0.0
 var jump_buffer := 0.0
@@ -68,7 +73,6 @@ var facing_right = true
 # ============================================================
 
 func attack_slash():
-	# Prevent attacking while dying
 	if is_dying: return
 
 	var slash = SlashScene.instantiate()
@@ -90,21 +94,37 @@ func pogo_jump(force: float):
 	velocity.y = force
 	fall_time = 0.0 
 
+func add_score(points: int) -> void:
+	score += points
+	if score_label:
+		score_label.text = "Score: %d" % score
+	emit_signal("score_changed", score)
+
 # ============================================================
 # MAIN LOOP
 # ============================================================
 
 func _ready():
 	current_health = max_health
+	if has_node("%HealthBar"):
+		%HealthBar.max_value = max_health
+		%HealthBar.value = current_health
+
 	if has_node("%PauseMenu"):
 		%PauseMenu.visible = false
 	add_to_group("player")
 	
-	# Trigger Fade IN effect (Black -> Transparent)
 	_play_fade_transition(true)
+	
+	# --- Touchscreen Logic ---
+	if has_node("%touchscreen"):
+		if OS.has_feature("mobile"): # Force true for testing, remove 'or true' for release
+			%touchscreen.visible = true
+		else:
+			%touchscreen.visible = false
 
 func _process(delta: float) -> void:
-	# Camera Shake Logic
+	# Camera Shake
 	if shake_strength > 0:
 		shake_strength = lerp(shake_strength, 0.0, shake_decay * delta)
 		camera.offset = Vector2(
@@ -112,11 +132,10 @@ func _process(delta: float) -> void:
 			randf_range(-shake_strength, shake_strength)
 		)
 	
-	# Immunity Timer & Flashing Effect (Only if not dying)
+	# Immunity Flash
 	if not is_dying:
 		if immunity_timer > 0:
 			immunity_timer -= delta
-			# Flash the sprite
 			if int(immunity_timer * 20) % 2 == 0:
 				animespirte.modulate.a = 0.5
 			else:
@@ -125,24 +144,19 @@ func _process(delta: float) -> void:
 			animespirte.modulate.a = 1.0
 
 func _physics_process(delta):
-	# If dying, stop physics logic
 	if is_dying:
-		velocity = Vector2.ZERO # Optional: Stop movement or apply only gravity
+		velocity = Vector2.ZERO 
 		move_and_slide()
 		return
 
 	if Input.is_action_just_pressed("pause"):
 		_on_menu_pressed()
 
-	# Apply friction to knockback
 	if is_on_floor():
 		knockback_velocity.x = lerp(knockback_velocity.x, 0.0, knockback_friction)
 	else:
 		knockback_velocity.x = lerp(knockback_velocity.x, 0.0, knockback_friction * 0.2)
 	
-	# =======================
-	# STUN HANDLING
-	# =======================
 	if is_stunned:
 		stun_timer -= delta
 		if stun_timer <= 0:
@@ -155,7 +169,6 @@ func _physics_process(delta):
 		
 	var move_dir := Input.get_axis("move_left", "move_right")
 
-	# --- ANIMATION ---
 	if move_dir > 0:
 		animespirte.flip_h = false
 		facing_right = true
@@ -173,7 +186,6 @@ func _physics_process(delta):
 	else:
 		animespirte.play("walk")
 
-	# --- HORIZONTAL MOVEMENT ---
 	var target_speed := float(move_dir) * move_speed
 
 	if is_on_floor():
@@ -181,10 +193,8 @@ func _physics_process(delta):
 	else:
 		velocity.x = lerp(velocity.x, target_speed, air_acceleration * delta)
 
-	# --- GRAVITY ---
 	_apply_gravity_and_fall_speed(delta)
 	
-	# --- TIMERS ---
 	if is_on_floor():
 		coyote_time = coyote_time_max
 	else:
@@ -201,18 +211,15 @@ func _physics_process(delta):
 	else:
 		slash_buffer -= delta
 	
-	# --- JUMP EXECUTION ---
 	if jump_buffer > 0 and coyote_time > 0:
 		velocity.y = jump_force
 		fall_time = 0.0
 		jump_buffer = 0.0
 		coyote_time = 0.0
 
-	# --- VARIABLE JUMP HEIGHT ---
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= 0.55
 	
-	# --- APPLY MOVEMENT ---
 	velocity += knockback_velocity
 	move_and_slide()
 
@@ -237,11 +244,13 @@ func _apply_gravity_and_fall_speed(delta):
 # --- DEATH & DAMAGE FUNCTIONS ---
 
 func take_damage(damage) -> bool:
-	# Don't take damage if immune or already dying
 	if immunity_timer > 0 or is_dying:
 		return false
 		
 	current_health -= damage
+	if has_node("%HealthBar"):
+		%HealthBar.value = current_health
+		
 	immunity_timer = immunity_duration
 	apply_camera_shake(5.0)
 	
@@ -252,11 +261,8 @@ func take_damage(damage) -> bool:
 
 func die():
 	is_dying = true
-	# Optional: Stop animations or play a death animation
-	animespirte.modulate.a = 1.0 # Ensure visible
-	animespirte.play("idle") # Or "death" if you have one
-	
-	# Trigger Fade OUT effect (Transparent -> Black)
+	animespirte.modulate.a = 1.0 
+	animespirte.play("idle")
 	_play_fade_transition(false)
 
 func apply_knockback(force: Vector2):
@@ -277,35 +283,33 @@ func apply_camera_shake(strength: float):
 	shake_strength = strength
 
 func _play_fade_transition(fade_in: bool):
-	# Create a temporary CanvasLayer and ColorRect via code
 	var canvas_layer = CanvasLayer.new()
-	canvas_layer.layer = 100 # Ensure it's on top of everything
+	canvas_layer.layer = 100 
 	add_child(canvas_layer)
 	
 	var color_rect = ColorRect.new()
 	color_rect.color = Color.BLACK
 	color_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# Ignore mouse filter so it doesn't block inputs during fade in
 	color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE 
 	canvas_layer.add_child(color_rect)
 	
 	var tween = create_tween()
 	
 	if fade_in:
-		# Start Black -> Fade to Transparent
 		color_rect.modulate.a = 1.0
-		tween.tween_property(color_rect, "modulate:a", 0.0, 0.5) # 0.5s fade in
-		tween.tween_callback(canvas_layer.queue_free) # Clean up
+		tween.tween_property(color_rect, "modulate:a", 0.0, 0.5) 
+		tween.tween_callback(canvas_layer.queue_free)
 	else:
-		# Start Transparent -> Fade to Black
 		color_rect.modulate.a = 0.0
-		tween.tween_property(color_rect, "modulate:a", 1.0, 1.0) # 1.0s fade out
+		tween.tween_property(color_rect, "modulate:a", 1.0, 1.0)
 		tween.tween_callback(func(): get_tree().reload_current_scene())
 
 func _on_menu_pressed() -> void:
 	if has_node("%PauseMenu"):
 		%PauseMenu.visible = not %PauseMenu.visible
+		if %touchscreen: %touchscreen.visible = false
 
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+	

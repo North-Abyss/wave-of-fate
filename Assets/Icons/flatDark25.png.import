@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bb85lbt673vkw"
-path="res://.godot/imported/menu_52dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png-f2379d8479578fe8f902b96a5e7ef61e.ctex"
+uid="uid://vopsdhctkndy"
+path="res://.godot/imported/flatDark25.png-e10ce9ef02573792afd56af167475feb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Icons/menu_52dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png"
-dest_files=["res://.godot/imported/menu_52dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png-f2379d8479578fe8f902b96a5e7ef61e.ctex"]
+source_file="res://Assets/Icons/flatDark25.png"
+dest_files=["res://.godot/imported/flatDark25.png-e10ce9ef02573792afd56af167475feb.ctex"]
 
 [params]
 

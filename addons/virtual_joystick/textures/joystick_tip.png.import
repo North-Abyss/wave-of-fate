@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pja54axbedm4"
-path="res://.godot/imported/menu_52dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg-9d506e74cd9c48be46f90eef19b8995f.ctex"
+uid="uid://bkvmydfn5saxg"
+path="res://.godot/imported/joystick_tip.png-95989d4495f4fb8387b93ac5f53ed669.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Icons/menu_52dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg"
-dest_files=["res://.godot/imported/menu_52dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg-9d506e74cd9c48be46f90eef19b8995f.ctex"]
+source_file="res://addons/virtual_joystick/textures/joystick_tip.png"
+dest_files=["res://.godot/imported/joystick_tip.png-95989d4495f4fb8387b93ac5f53ed669.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

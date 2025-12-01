@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dmroy3ptftbmw"]
+[gd_scene load_steps=16 format=3 uid="uid://dmroy3ptftbmw"]
 
 [ext_resource type="Texture2D" uid="uid://470ypq1yw2vi" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-bg.png" id="1_n45e2"]
 [ext_resource type="Script" uid="uid://cbanukx2buk7h" path="res://Scenes/main_menu.gd" id="1_opfnp"]
@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://qbehouchwpdb" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-trees.png" id="4_yhxw7"]
 [ext_resource type="Texture2D" uid="uid://bdysmuit6lspf" path="res://Assets/parallax_mountain_pack/layers/parallax-mountain-foreground-trees.png" id="5_trj04"]
 [ext_resource type="Theme" uid="uid://babnv1j86qvfq" path="res://Themes/main_menu_button.tres" id="7_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://dgbbgbo5jcsid" path="res://Assets/Icons/saw_a.svg" id="8_16hvj"]
+[ext_resource type="Texture2D" uid="uid://b0l08ryc5rxwa" path="res://Assets/Icons/saw_b.svg" id="9_vr1f0"]
+[ext_resource type="Texture2D" uid="uid://chpi2i8j6c8c" path="res://Assets/Icons/saw_rest.svg" id="10_t1dhk"]
 
 [sub_resource type="Theme" id="Theme_yhxw7"]
 
@@ -16,54 +19,102 @@
 
 [sub_resource type="Theme" id="Theme_t1dhk"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_5egv6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_16hvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vr1f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_16hvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vr1f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_16hvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vr1f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_16hvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vr1f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_16hvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vr1f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_16hvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vr1f0")
+}, {
+"duration": 16.0,
+"texture": ExtResource("10_t1dhk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_opfnp")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -33.0
-offset_top = -45.0
-offset_right = 1953.0
-offset_bottom = 1114.0
+offset_left = -993.0
+offset_top = -585.0
+offset_right = 993.0
+offset_bottom = 574.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Parallax2D" type="Parallax2D" parent="."]
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer"]
 scroll_offset = Vector2(1, 1)
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="ParallaxMountainBg" type="Sprite2D" parent="Parallax2D"]
+[node name="ParallaxMountainBg" type="Sprite2D" parent="CanvasLayer/Parallax2D"]
 position = Vector2(959.99994, 540)
 scale = Vector2(7.0588236, 6.7500014)
 texture = ExtResource("1_n45e2")
 
-[node name="ParallaxMountainMontainFar" type="Sprite2D" parent="Parallax2D"]
+[node name="ParallaxMountainMontainFar" type="Sprite2D" parent="CanvasLayer/Parallax2D"]
 position = Vector2(960, 540)
 scale = Vector2(7.0588236, 6.7499995)
 texture = ExtResource("2_opfnp")
 
-[node name="ParallaxMountainMountains" type="Sprite2D" parent="Parallax2D"]
+[node name="ParallaxMountainMountains" type="Sprite2D" parent="CanvasLayer/Parallax2D"]
 position = Vector2(960, 540)
 scale = Vector2(3.5294118, 6.7499995)
 texture = ExtResource("3_cp0ys")
 
-[node name="ParallaxMountainTrees" type="Sprite2D" parent="Parallax2D"]
+[node name="ParallaxMountainTrees" type="Sprite2D" parent="CanvasLayer/Parallax2D"]
 position = Vector2(960, 540)
 scale = Vector2(3.5294118, 6.75)
 texture = ExtResource("4_yhxw7")
 
-[node name="ParallaxMountainForegroundTrees" type="Sprite2D" parent="Parallax2D"]
+[node name="ParallaxMountainForegroundTrees" type="Sprite2D" parent="CanvasLayer/Parallax2D"]
 position = Vector2(960, 540)
 scale = Vector2(3.5294118, 6.7499995)
 texture = ExtResource("5_trj04")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="MainMenuC" type="Control" parent="CanvasLayer"]
 layout_mode = 3
@@ -98,7 +149,8 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 41
 theme_override_font_sizes/font_size = 186
-text = "RPG GameJam"
+text = "Wave of Fate"
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenuC"]
 layout_mode = 1
@@ -295,8 +347,88 @@ theme = SubResource("Theme_vr1f0")
 theme_override_font_sizes/font_size = 40
 text = "BACK"
 
+[node name="SettingC" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/SettingC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -993.0
+offset_top = -579.5
+offset_right = 993.0
+offset_bottom = 579.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/SettingC"]
+texture_filter = 1
+position = Vector2(952, 568)
+scale = Vector2(5.031249, 5.031249)
+sprite_frames = SubResource("SpriteFrames_5egv6")
+autoplay = "default"
+frame_progress = 0.21167903
+
+[node name="Default-card" type="Label" parent="CanvasLayer/SettingC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -433.75
+offset_top = -324.0
+offset_right = 433.75
+offset_bottom = -214.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_cp0ys")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 41
+theme_override_font_sizes/font_size = 80
+text = "Under Construction"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackS" type="Button" parent="CanvasLayer/SettingC"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -35.12903
+offset_top = -124.0
+offset_right = 35.12903
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
+theme = SubResource("Theme_vr1f0")
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+
 [connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/setting" to="." method="_on_setting_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/extra" to="." method="_on_extra_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenuC/VBoxContainer/quit" to="." method="_on_button_5_pressed"]
-[connection signal="pressed" from="CanvasLayer/ExtraC/BackE" to="." method="_on_extra_pressed"]
 [connection signal="pressed" from="CanvasLayer/ExtraC/BackE" to="." method="_on_back_e_pressed"]
+[connection signal="pressed" from="CanvasLayer/SettingC/BackS" to="." method="_on_back_s_pressed"]
