@@ -3,6 +3,8 @@
 *A 2D Metroidvania-style action platformer built with Godot 4.*  
 Created for **Game Off 2025** – https://itch.io/jam/game-off-2025  
 
+Check Out the Webpage : https://north-abyss.itch.io/wave-of-fate
+
 Wave of Fate focuses on **tight character physics**, responsive controls, juicy combat feedback, and simple but reactive enemy AI. Inspired by classics like **Hollow Knight**, **Shovel Knight**, and modern Metroidvanias.
 
 ---
